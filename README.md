@@ -1,8 +1,8 @@
 # Banking Product Recommender
 
-**DSA4060XA Individual Recommender Systems Project · Claire Mwarari**
+**DSA4060XA Individual Recommender Systems Project · Project 39**
 
-This project ranks five banking products that a customer may add in the next month. It uses real monthly customer records from the Santander Product Recommendation dataset and compares a popularity baseline, item-based collaborative filtering, customer-feature models, and a hybrid approach.
+This project ranks five banking products that a customer may add in the next month. It uses real monthly records from the Santander Product Recommendation dataset and compares a popularity baseline, item-based collaborative filtering, customer-feature models, and a hybrid approach.
 
 The repository includes a memory-safe Colab notebook, reusable Python code, saved results, unit tests, and an interactive Streamlit dashboard.
 
@@ -10,30 +10,39 @@ The repository includes a memory-safe Colab notebook, reusable Python code, save
 
 ## Contents
 
-- [Quick start](#quick-start)
+- [Deploy the dashboard online](#deploy-the-dashboard-online)
 - [Dashboard guide](#dashboard-guide)
+- [Run the Colab notebook](#run-the-colab-notebook)
 - [Dataset](#dataset)
 - [Method](#method)
 - [Results](#results)
-- [Run the Colab notebook](#run-the-colab-notebook)
-- [Presentation](#presentation)
+- [Presentation and report](#presentation-and-report)
 - [Project structure](#project-structure)
 - [Testing](#testing)
+- [Common setup problems](#common-setup-problems)
 - [Limitations and responsible use](#limitations-and-responsible-use)
 - [References](#references)
 
-## Quick start
+## Deploy the dashboard online
 
-The dashboard uses saved scores for 10,000 customers. The raw dataset is not needed to run it.
+Streamlit Community Cloud is the simplest way to create a public demonstration link from this GitHub repository.
 
-```bash
-git clone <your-repository-url>
-cd DSA4060XA-Banking-Product-Recommender
-python -m pip install -r requirements.txt
-streamlit run app/app.py
+### Create the Streamlit app
+
+1. Go to [Streamlit Community Cloud](https://share.streamlit.io/) and sign in with GitHub.
+2. Select **Create app**.
+3. Choose **Deploy a public app from GitHub** if that option is shown.
+4. Select this repository.
+5. Select the branch that contains the project, usually `main`.
+6. Set **Main file path** to:
+
+```text
+app/app.py
 ```
 
-Open the local address printed by Streamlit, normally `http://localhost:8501`.
+7. Select **Deploy**.
+
+Streamlit installs the packages from `requirements.txt` and starts `app/app.py`. The prototype CSV, score arrays, JSON files, and output tables are included in the repository, so no extra data upload is needed.
 
 ## Dashboard guide
 
@@ -58,6 +67,27 @@ Open the local address printed by Streamlit, normally `http://localhost:8501`.
 - Lists the privacy, fairness, consent, and review requirements for any real deployment.
 
 The app reads precomputed arrays and does not download data or retrain models. Association examples in its explanations come from the 10,000 prototype profiles, not from a live customer database.
+
+## Run the Colab notebook
+
+The analysis notebook is separate from the Streamlit app:
+
+```text
+notebooks/Banking_Product_Recommender_Colab.ipynb
+```
+
+1. Open the notebook in Google Colab.
+2. Run the cells in order from the beginning. Use **Runtime → Run all** for a full run.
+3. When the data-access cell asks for a file, upload `train_ver2.csv.zip` downloaded from Kaggle.
+4. Continue through cleaning, EDA, model fitting, evaluation, recommendations, and the notebook's ipywidgets demonstration.
+
+The Streamlit dashboard code is in `app/app.py`, not inside the notebook. Running the notebook is only required to reproduce the analysis. It is not required to run the dashboard.
+
+For local Jupyter use, place the ZIP in `data/raw/` and change `DATA_FILE` in the data-access cell to that local path. For example, use `../data/raw/train_ver2.csv.zip` when Jupyter is running from the `notebooks/` directory.
+
+### Memory-safe loading
+
+The original file has 13.6 million rows and 48 columns. The notebook reads it in chunks of 200,000 rows. It checks the raw file in one pass, then reads only the required columns and filters each chunk in a second pass. Compact numeric and categorical data types reduce memory use. The full cleaned data is retained for EDA, while modelling uses a fixed customer sample.
 
 ## Dataset
 
@@ -137,43 +167,30 @@ The weight was selected using validation NDCG@5. Customers with no history recei
 ### May 2016 held-out test
 
 | Model | Precision@5 | Recall@5 | NDCG@5 | MAP@5 | Coverage | Diversity | Novelty | Popularity share |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Popularity | **0.2412** | **0.9359** | **0.7762** | 0.7131 | 1.000 | 0.5669 | 3.3608 | 0.1275 |
 | Item-based CF | 0.2253 | 0.8870 | 0.7169 | 0.6561 | 1.000 | 0.6744 | 4.4041 | 0.0928 |
-| Customer-feature model | 0.2245 | 0.8938 | 0.6456 | 0.5580 | 1.000 | **0.7483** | **4.9140** | **0.0795** |
+| Customer-feature model | 0.2245 | 0.8938 | 0.6456 | 0.5580 | 1.000 | 0.7483 | 4.9140 | 0.0795 |
 | Hybrid | 0.2331 | 0.9258 | 0.7727 | **0.7179** | 1.000 | 0.6903 | 4.4358 | 0.0906 |
 
-**Reading the results:** Popularity leads Precision@5, Recall@5, and NDCG@5. Hybrid has the highest MAP@5 and gives better diversity and novelty than Popularity. The Customer-feature model has the widest product mix, but its ranking metrics are weaker. The Hybrid is retained as a balance between ranking quality and catalogue exposure, not as the best model on every measure.
+Popularity leads Precision@5, Recall@5, and NDCG@5. Hybrid leads MAP@5 and improves diversity and novelty over the baseline. The customer-feature model produces the broadest lists but has weaker ranking results. Hybrid is therefore retained as a balanced prototype, not presented as the overall accuracy winner.
 
-### Metric meanings
+### Metric definitions
 
-- **Precision@5:** average share of the five recommendations that were added.
-- **Recall@5:** average share of a customer's additions recovered in the list.
+- **Precision@5:** share of the five recommendations that were actually added.
+- **Recall@5:** share of a customer's actual additions recovered in the list.
 - **NDCG@5:** ranking quality with more credit for relevant products near the top.
-- **MAP@5:** mean average precision across the ranked lists.
-- **Coverage:** share of the 16 products recommended to at least one evaluated customer.
-- **Diversity:** average `1 - cosine similarity` between products within each list.
-- **Novelty:** average `-log2(product addition share)`, so less common products score higher.
-- **Popularity share:** average development-period addition share among recommended products. Lower values indicate less dependence on common products.
+- **MAP@5:** mean average precision across customers, based on precision at relevant positions.
+- **Coverage:** share of the product catalogue recommended at least once.
+- **Diversity:** average pairwise distance between recommended products using one minus item similarity.
+- **Novelty:** preference for less common products, calculated from negative log popularity.
+- **Popularity share:** dependence on common products. Lower values indicate less concentration.
 
-The saved tables are in `outputs/model_comparison.csv` and `outputs/validation_metrics.csv`. Five-customer sample lists are in `outputs/sample_recommendations.csv`.
-
-## Run the Colab notebook
-
-Open [`notebooks/Banking_Product_Recommender_Colab.ipynb`](notebooks/Banking_Product_Recommender_Colab.ipynb) in Google Colab.
-
-1. Download `train_ver2.csv.zip` from the official Kaggle competition page.
-2. Select **Runtime → Run all**.
-3. Upload the ZIP file when the data-access cell prompts for it. Extraction is not required.
-4. Run the parts in order because later cells reuse functions and constants defined earlier.
-
-No Kaggle API token is needed. The notebook reads the raw CSV in chunks, removes unused columns early, and compacts data types before combining the chunks. This avoids loading all 13.6 million wide rows into memory at once. The cleaning order and 50,000-customer modelling sample are unchanged.
-
-For local Jupyter use, place the ZIP in `data/raw/` and change `DATA_FILE` in the data-access cell to that local path. For example, use `../data/raw/train_ver2.csv.zip` when Jupyter is running from the `notebooks/` directory.
-
-## Presentation
+## Presentation and report
 
 The ten-slide deck covers the task, data preparation, models, EDA, ranking results, beyond-accuracy measures, dashboard, and responsible use. Its source is [`presentation/Banking_Product_Recommender_Presentation.pptd`](presentation/Banking_Product_Recommender_Presentation.pptd). Keep the accompanying `pages/` and `media/` folders with the main file when copying it.
+
+The editable project write-up follows the report structure in the project brief. It documents the problem, data, cleaning, EDA, models, evaluation, top-five recommendations, prototype, responsible-use issues, limitations, and conclusion.
 
 ## Project structure
 
@@ -213,7 +230,8 @@ DSA4060XA-Banking-Product-Recommender/
 │   └── test_recommender.py
 ├── .gitignore
 ├── requirements.txt
-└── README.md
+├── README.md
+└── Project_Report.pdf
 ```
 
 The empty `data/` folders are placeholders only. Raw data, cleaned data, credentials, caches, and local secrets are excluded by `.gitignore`.
@@ -229,6 +247,39 @@ python -m pytest -q
 The tests cover duplicate handling, temporal splitting, owned-product masking, score scaling, association-based explanations, cold-start recommendations, and customer-level model comparison.
 
 The dashboard was also checked in Chromium at desktop and mobile sizes. The checks covered model switching, the new-customer fallback, CSV download, sidebar access, horizontal overflow, and browser console messages.
+
+## Common setup problems
+
+### `No module named streamlit`
+
+Install the requirements with the same Python used to start the app:
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app/app.py
+```
+
+### `app/app.py does not exist`
+
+The terminal is not in the repository root. Move into the folder containing `README.md` and `requirements.txt`, then run the command again.
+
+### `localhost:8501` does not open
+
+Check that the terminal is still running and that Streamlit has printed a local URL. If it shows another port, open that address instead. To use port 8502 explicitly:
+
+```bash
+python -m streamlit run app/app.py --server.port 8502
+```
+
+Then open `http://localhost:8502`.
+
+### The app is running in Colab, but localhost does not work on my computer
+
+`localhost` refers to the computer where the app is running. A Colab server is not your computer. For a public link, deploy the GitHub repository with Streamlit Community Cloud using the steps above.
+
+### Streamlit Cloud cannot find a file
+
+Check that the complete `app` and `outputs` folders were uploaded to GitHub. Also confirm that the main file path is exactly `app/app.py`, with the same letter case.
 
 ## Limitations and responsible use
 
