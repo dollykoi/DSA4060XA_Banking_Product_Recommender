@@ -1,0 +1,124 @@
+pageType: content
+background: {type: solid, color: "$bg"}
+elements:
+  - elementId: section
+    elementType: text
+    bounds: [56, 26, 600, 18]
+    content: {style: "$label", text: "03  ·  MODEL DESIGN"}
+  - elementId: title
+    elementType: text
+    bounds: [56, 60, 850, 42]
+    content: {style: "$title", text: "One baseline, two personal models, one blend"}
+  - elementId: model-1-number
+    elementType: text
+    bounds: [60, 133, 40, 28]
+    content: {fontFamily: Space Grotesk, fontSize: 22, bold: true, color: "$accent", text: "01"}
+  - elementId: model-1
+    elementType: text
+    bounds: [110, 130, 420, 68]
+    content:
+      style: "$body"
+      fontSize: 17
+      text: |
+        <p><strong>Popularity</strong></p>
+        <p><span style="color:$muted">Ranks products by their share of development-period additions.</span></p>
+  - elementId: model-rule-1
+    elementType: shape
+    bounds: [60, 209, 470, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: model-2-number
+    elementType: text
+    bounds: [60, 230, 40, 28]
+    content: {fontFamily: Space Grotesk, fontSize: 22, bold: true, color: "$accent", text: "02"}
+  - elementId: model-2
+    elementType: text
+    bounds: [110, 227, 420, 68]
+    content:
+      style: "$body"
+      fontSize: 17
+      text: |
+        <p><strong>Item-based collaborative filtering</strong></p>
+        <p><span style="color:$muted">Combines cosine product similarity with current holdings.</span></p>
+  - elementId: model-rule-2
+    elementType: shape
+    bounds: [60, 306, 470, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: model-3-number
+    elementType: text
+    bounds: [60, 327, 40, 28]
+    content: {fontFamily: Space Grotesk, fontSize: 22, bold: true, color: "$accent", text: "03"}
+  - elementId: model-3
+    elementType: text
+    bounds: [110, 324, 420, 68]
+    content:
+      style: "$body"
+      fontSize: 17
+      text: |
+        <p><strong>Customer-feature model</strong></p>
+        <p><span style="color:$muted">Fits one balanced logistic regression per product.</span></p>
+  - elementId: mask-note
+    elementType: text
+    bounds: [60, 425, 470, 36]
+    content: {style: "$body", fontSize: 15, color: "$muted", text: "Every model uses the same owned-product mask and top-five cutoff."}
+  - elementId: divider
+    elementType: shape
+    bounds: [576, 130, 1, 330]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: hybrid-label
+    elementType: text
+    bounds: [620, 130, 280, 22]
+    content: {style: "$label", text: "04  ·  HYBRID"}
+  - elementId: weight-25
+    elementType: text
+    bounds: [620, 175, 115, 54]
+    content: {fontFamily: Space Grotesk, fontSize: 40, bold: true, color: "$text", text: "25%"}
+  - elementId: weight-75
+    elementType: text
+    bounds: [785, 175, 115, 54]
+    content: {fontFamily: Space Grotesk, fontSize: 40, bold: true, color: "$accent", text: "75%"}
+  - elementId: weight-25-label
+    elementType: text
+    bounds: [620, 231, 125, 42]
+    content: {style: "$body", fontSize: 14, color: "$muted", text: "customer-feature score"}
+  - elementId: weight-75-label
+    elementType: text
+    bounds: [785, 231, 125, 42]
+    content: {style: "$body", fontSize: 14, color: "$muted", text: "collaborative score"}
+  - elementId: formula-rule
+    elementType: shape
+    bounds: [620, 294, 280, 3]
+    shapeName: rect
+    fill: {type: solid, color: "$accent"}
+  - elementId: formula
+    elementType: text
+    bounds: [620, 316, 280, 60]
+    content:
+      style: "$body"
+      fontSize: 16
+      lineHeight: 1.25
+      text: "Scores are min-max scaled within each customer. Validation NDCG@5 selects the weight."
+  - elementId: fallback
+    elementType: text
+    bounds: [620, 410, 280, 50]
+    content:
+      style: "$body"
+      fontSize: 15
+      text: |
+        <p><strong>No customer history?</strong></p>
+        <p><span style="color:$muted">Use the popularity fallback.</span></p>
+  - elementId: footer-rule
+    elementType: shape
+    bounds: [56, 490, 848, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: source
+    elementType: text
+    bounds: [56, 505, 770, 18]
+    content: {style: "$small", text: "Model inputs use month t−1 information only. Logistic models train only on customers eligible to add each product."}
+  - elementId: page
+    elementType: text
+    bounds: [850, 505, 54, 18]
+    content: {style: "$small", align: [right, top], text: "4 / 10"}

@@ -1,0 +1,128 @@
+pageType: content
+background: {type: solid, color: "$bg"}
+elements:
+  - elementId: section
+    elementType: text
+    bounds: [56, 26, 600, 18]
+    content: {style: "$label", text: "02  ·  PREPARATION"}
+  - elementId: title
+    elementType: text
+    bounds: [56, 60, 840, 42]
+    content: {style: "$title", text: "Clean in chunks, then split by time"}
+  - elementId: flow-1-label
+    elementType: text
+    bounds: [60, 128, 170, 20]
+    content: {style: "$label", color: "$muted", text: "RAW CSV"}
+  - elementId: flow-1
+    elementType: text
+    bounds: [60, 158, 170, 58]
+    content: {style: "$body", fontSize: 18, text: "Read in 200,000-row chunks."}
+  - elementId: flow-arrow-1
+    elementType: line
+    bounds: [239, 174, 52, 8]
+    viewBox: [52, 8]
+    points: "0,4 52,4"
+    curve: sharp
+    arrow: [null, stealth]
+    border: {style: solid, width: 1.5, color: "$accent"}
+  - elementId: flow-2-label
+    elementType: text
+    bounds: [302, 128, 170, 20]
+    content: {style: "$label", color: "$muted", text: "FILTER"}
+  - elementId: flow-2
+    elementType: text
+    bounds: [302, 158, 170, 58]
+    content: {style: "$body", fontSize: 18, text: "Filter and resolve duplicates."}
+  - elementId: flow-arrow-2
+    elementType: line
+    bounds: [481, 174, 52, 8]
+    viewBox: [52, 8]
+    points: "0,4 52,4"
+    curve: sharp
+    arrow: [null, stealth]
+    border: {style: solid, width: 1.5, color: "$accent"}
+  - elementId: flow-3-label
+    elementType: text
+    bounds: [544, 128, 150, 20]
+    content: {style: "$label", color: "$muted", text: "COMPACT"}
+  - elementId: flow-3
+    elementType: text
+    bounds: [544, 158, 150, 58]
+    content: {style: "$body", fontSize: 18, text: "Drop unused columns."}
+  - elementId: flow-arrow-3
+    elementType: line
+    bounds: [704, 174, 52, 8]
+    viewBox: [52, 8]
+    points: "0,4 52,4"
+    curve: sharp
+    arrow: [null, stealth]
+    border: {style: solid, width: 1.5, color: "$accent"}
+  - elementId: flow-4-label
+    elementType: text
+    bounds: [768, 128, 140, 20]
+    content: {style: "$label", text: "CLEAN DATA"}
+  - elementId: flow-4
+    elementType: text
+    bounds: [768, 158, 140, 58]
+    content: {style: "$body", fontSize: 18, text: "5,048,060 rows and 30 columns."}
+  - elementId: cleaning-rule
+    elementType: shape
+    bounds: [60, 246, 848, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: cleaning
+    elementType: text
+    bounds: [60, 265, 848, 54]
+    content:
+      style: "$body"
+      fontSize: 15
+      color: "$muted"
+      text: "Active customers in Spain  ·  complete 17-month histories  ·  ages 18–100  ·  missing fields treated by rule  ·  eight empty products removed"
+  - elementId: split-title
+    elementType: text
+    bounds: [60, 340, 500, 24]
+    content: {style: "$body", fontSize: 18, bold: true, text: "The target month determines each partition"}
+  - elementId: train-bar
+    elementType: shape
+    bounds: [60, 383, 480, 42]
+    shapeName: rect
+    fill: {type: solid, color: "$deepgreen"}
+  - elementId: validation-bar
+    elementType: shape
+    bounds: [548, 383, 160, 42]
+    shapeName: rect
+    fill: {type: solid, color: "$accent"}
+  - elementId: test-bar
+    elementType: shape
+    bounds: [716, 383, 188, 42]
+    shapeName: rect
+    fill: {type: solid, color: "$amber"}
+  - elementId: train-label
+    elementType: text
+    bounds: [76, 391, 440, 25]
+    content: {style: "$body", fontSize: 15, bold: true, text: "TRAIN  ·  before April 2016"}
+  - elementId: validation-label
+    elementType: text
+    bounds: [558, 391, 140, 25]
+    content: {style: "$body", fontSize: 14, bold: true, color: "#07130F", align: [center, top], text: "VALIDATE  ·  APR"}
+  - elementId: test-label
+    elementType: text
+    bounds: [728, 391, 164, 25]
+    content: {style: "$body", fontSize: 14, bold: true, color: "#171006", align: [center, top], text: "TEST  ·  MAY"}
+  - elementId: split-note
+    elementType: text
+    bounds: [60, 442, 844, 30]
+    content: {style: "$body", fontSize: 15, color: "$muted", text: "Validation NDCG@5 selects the Hybrid weight. Final models are refit through April and tested once on May."}
+  - elementId: footer-rule
+    elementType: shape
+    bounds: [56, 490, 848, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: source
+    elementType: text
+    bounds: [56, 505, 770, 18]
+    content: {style: "$small", text: "Source: project notebook and cleaning functions. Modelling sample: 50,000 customers, seed 42."}
+  - elementId: page
+    elementType: text
+    bounds: [850, 505, 54, 18]
+    content: {style: "$small", align: [right, top], text: "3 / 10"}

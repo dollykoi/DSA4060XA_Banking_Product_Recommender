@@ -1,0 +1,26 @@
+Customer ID,Rank,Product code,Product,Score,Explanation
+15889,1,ind_recibo_ult1,Direct debit,0.919618413503228,Associated with the customer's current account.
+15889,2,ind_ctop_fin_ult1,Particular account,0.8549199952108557,Associated with the customer's current account.
+15889,3,ind_ecue_fin_ult1,E-account,0.6747073796782102,Associated with the customer's current account.
+15889,4,ind_dela_fin_ult1,Long-term deposits,0.664303620867333,Associated with the customer's current account.
+15889,5,ind_tjcr_fin_ult1,Credit card,0.6392287379674721,Associated with the customer's particular plus account.
+15988,1,ind_ctop_fin_ult1,Particular account,1.0,Associated with the customer's current account.
+15988,2,ind_recibo_ult1,Direct debit,0.7562719746976859,Associated with the customer's current account.
+15988,3,ind_dela_fin_ult1,Long-term deposits,0.6299645323972478,Associated with the customer's current account.
+15988,4,ind_ecue_fin_ult1,E-account,0.578989146370408,Associated with the customer's current account.
+15988,5,ind_valo_fin_ult1,Securities,0.4956343366873732,Associated with the customer's current account.
+16242,1,ind_cno_fin_ult1,Payroll account,0.9024702917240864,Associated with the customer's direct debit.
+16242,2,ind_nom_pens_ult1,Pensions,0.7835587784135382,Associated with the customer's direct debit.
+16242,3,ind_nomina_ult1,Payroll,0.7292827098476302,Associated with the customer's direct debit.
+16242,4,ind_tjcr_fin_ult1,Credit card,0.7059007274569633,Associated with the customer's direct debit.
+16242,5,ind_reca_fin_ult1,Tax account,0.6574416427107651,Associated with the customer's direct debit.
+16826,1,ind_recibo_ult1,Direct debit,0.8077790710825349,Associated with the customer's current account.
+16826,2,ind_ctop_fin_ult1,Particular account,0.7948760459611924,Associated with the customer's current account.
+16826,3,ind_dela_fin_ult1,Long-term deposits,0.7211857200164536,Associated with the customer's current account.
+16826,4,ind_ecue_fin_ult1,E-account,0.6521315279117477,Associated with the customer's current account.
+16826,5,ind_fond_fin_ult1,Funds,0.5145071400012384,Associated with the customer's current account.
+16857,1,ind_cco_fin_ult1,Current account,0.8949076443571814,Associated with the customer's particular account.
+16857,2,ind_cno_fin_ult1,Payroll account,0.8839303666779244,Associated with the customer's direct debit.
+16857,3,ind_nom_pens_ult1,Pensions,0.8292999066925814,Associated with the customer's direct debit.
+16857,4,ind_tjcr_fin_ult1,Credit card,0.8258325396222328,Associated with the customer's direct debit.
+16857,5,ind_nomina_ult1,Payroll,0.7392554473799868,Associated with the customer's direct debit.

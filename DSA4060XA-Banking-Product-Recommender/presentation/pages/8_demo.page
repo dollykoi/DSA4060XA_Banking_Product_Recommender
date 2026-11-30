@@ -1,0 +1,87 @@
+pageType: content
+background: {type: solid, color: "$bg"}
+elements:
+  - elementId: section
+    elementType: text
+    bounds: [56, 26, 650, 18]
+    content: {style: "$label", text: "07  ·  INTERACTIVE PROTOTYPE"}
+  - elementId: title
+    elementType: text
+    bounds: [56, 60, 850, 42]
+    content: {style: "$title", text: "A working dashboard, not just a results table"}
+  - elementId: screenshot
+    elementType: image
+    bounds: [46, 124, 520, 350]
+    src: media/prototype_dashboard.png
+    fit: {mode: contain}
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: feature-1-number
+    elementType: text
+    bounds: [610, 132, 38, 26]
+    content: {fontFamily: Space Grotesk, fontSize: 20, bold: true, color: "$accent", text: "01"}
+  - elementId: feature-1
+    elementType: text
+    bounds: [656, 128, 248, 66]
+    content:
+      style: "$body"
+      fontSize: 16
+      text: |
+        <p><strong>Recommend</strong></p>
+        <p><span style="color:$muted">Search 10,000 profiles and rank five eligible products.</span></p>
+  - elementId: feature-rule-1
+    elementType: shape
+    bounds: [610, 209, 294, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: feature-2-number
+    elementType: text
+    bounds: [610, 230, 38, 26]
+    content: {fontFamily: Space Grotesk, fontSize: 20, bold: true, color: "$accent", text: "02"}
+  - elementId: feature-2
+    elementType: text
+    bounds: [656, 226, 248, 66]
+    content:
+      style: "$body"
+      fontSize: 16
+      text: |
+        <p><strong>Compare</strong></p>
+        <p><span style="color:$muted">Switch models, inspect metrics, and compare customer lists.</span></p>
+  - elementId: feature-rule-2
+    elementType: shape
+    bounds: [610, 307, 294, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: feature-3-number
+    elementType: text
+    bounds: [610, 328, 38, 26]
+    content: {fontFamily: Space Grotesk, fontSize: 20, bold: true, color: "$accent", text: "03"}
+  - elementId: feature-3
+    elementType: text
+    bounds: [656, 324, 248, 66]
+    content:
+      style: "$body"
+      fontSize: 16
+      text: |
+        <p><strong>Explain and export</strong></p>
+        <p><span style="color:$muted">Show reasons, use cold-start fallback, and download CSV.</span></p>
+  - elementId: run-label
+    elementType: text
+    bounds: [610, 420, 294, 18]
+    content: {style: "$label", color: "$muted", text: "RUN LOCALLY"}
+  - elementId: run-command
+    elementType: text
+    bounds: [610, 444, 294, 24]
+    content: {fontFamily: monospace, fontSize: 13, color: "$accent", wrap: false, text: "streamlit run app/app.py"}
+  - elementId: footer-rule
+    elementType: shape
+    bounds: [56, 490, 848, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: source
+    elementType: text
+    bounds: [56, 505, 770, 18]
+    content: {style: "$small", text: "Actual project screenshot. Saved May test scores; no raw data download or model retraining in the app."}
+  - elementId: page
+    elementType: text
+    bounds: [850, 505, 54, 18]
+    content: {style: "$small", align: [right, top], text: "8 / 10"}

@@ -1,0 +1,20 @@
+# Raw and cleaned data are not redistributed.
+data/raw/*
+data/cleaned/*
+!data/raw/.gitkeep
+!data/cleaned/.gitkeep
+
+# Python and notebook files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Local environments and secrets
+.venv/
+.env
+.streamlit/secrets.toml
+
+# Local outputs
+*.log
+.DS_Store

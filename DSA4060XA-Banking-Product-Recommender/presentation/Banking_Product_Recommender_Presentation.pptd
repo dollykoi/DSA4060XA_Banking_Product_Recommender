@@ -1,0 +1,66 @@
+version: v2
+title: Banking Product Recommender
+size: [960, 540]
+customFonts:
+  - family: Space Grotesk
+    src: "https://fonts.googleapis.com/css2?family=Space+Grotesk"
+  - family: Inter
+    src: "https://fonts.googleapis.com/css2?family=Inter"
+theme:
+  colors:
+    bg: "#0A0A0A"
+    surface: "#141414"
+    text: "#F4F5F4"
+    muted: "#A4ABA8"
+    accent: "#00D9A3"
+    amber: "#F2B84B"
+    line: "#2A2D2B"
+    deepgreen: "#367866"
+  textStyles:
+    title:
+      fontFamily: Space Grotesk
+      fontSize: 32
+      bold: true
+      color: "$text"
+      lineHeight: 1.12
+    body:
+      fontFamily: Inter
+      fontSize: 17
+      color: "$text"
+      lineHeight: 1.3
+    small:
+      fontFamily: Inter
+      fontSize: 10
+      color: "$muted"
+      lineHeight: 1.2
+    label:
+      fontFamily: Inter
+      fontSize: 11
+      bold: true
+      color: "$accent"
+      letterSpacing: 1.2
+  tableStyles:
+    default:
+      cellStyle:
+        fontFamily: Inter
+        fontSize: 15
+        color: "$text"
+        fill: {type: solid, color: "$bg"}
+        border: [null, null, {style: solid, width: 0.8, color: "$line"}, null]
+        align: [left, middle]
+      firstRowStyle:
+        bold: true
+        color: "$muted"
+        fill: {type: solid, color: "$surface"}
+        border: [{style: solid, width: 1, color: "$line"}, null, {style: solid, width: 1, color: "$accent"}, null]
+pages:
+  - pages/1_cover.page
+  - pages/2_task_data.page
+  - pages/3_pipeline.page
+  - pages/4_models.page
+  - pages/5_eda.page
+  - pages/6_ranking.page
+  - pages/7_beyond_accuracy.page
+  - pages/8_demo.page
+  - pages/9_responsible.page
+  - pages/10_conclusion.page

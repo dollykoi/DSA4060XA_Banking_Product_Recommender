@@ -1,0 +1,56 @@
+pageType: content
+background: {type: solid, color: "$bg"}
+elements:
+  - elementId: section
+    elementType: text
+    bounds: [56, 26, 650, 18]
+    content: {style: "$label", text: "06  ·  BEYOND ACCURACY"}
+  - elementId: title
+    elementType: text
+    bounds: [56, 60, 850, 42]
+    content: {style: "$title", text: "Hybrid gives broader lists than Popularity"}
+  - elementId: chart
+    elementType: image
+    bounds: [56, 119, 848, 276]
+    src: media/beyond_accuracy_dark.png
+    fit: {mode: contain}
+  - elementId: stat-1
+    elementType: text
+    bounds: [60, 411, 250, 52]
+    content:
+      style: "$body"
+      fontSize: 15
+      text: |
+        <p><span style="color:$accent; font-size:24px"><strong>+0.1234</strong></span></p>
+        <p><span style="color:$muted">Diversity versus Popularity</span></p>
+  - elementId: stat-2
+    elementType: text
+    bounds: [355, 411, 250, 52]
+    content:
+      style: "$body"
+      fontSize: 15
+      text: |
+        <p><span style="color:$amber; font-size:24px"><strong>+1.0750</strong></span></p>
+        <p><span style="color:$muted">Novelty versus Popularity</span></p>
+  - elementId: stat-3
+    elementType: text
+    bounds: [650, 411, 250, 52]
+    content:
+      style: "$body"
+      fontSize: 15
+      text: |
+        <p><span style="color:$text; font-size:24px"><strong>0.0906</strong></span></p>
+        <p><span style="color:$muted">Popularity share · baseline 0.1275</span></p>
+  - elementId: footer-rule
+    elementType: shape
+    bounds: [56, 490, 848, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: source
+    elementType: text
+    bounds: [56, 505, 790, 18]
+    content: {style: "$small", text: "Same May test customers. Coverage is 100% for all models. Customer features lead variety but trail on ranking metrics."}
+  - elementId: page
+    elementType: text
+    bounds: [850, 505, 54, 18]
+    content: {style: "$small", align: [right, top], text: "7 / 10"}

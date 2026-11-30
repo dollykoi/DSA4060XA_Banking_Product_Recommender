@@ -1,0 +1,84 @@
+pageType: content
+background: {type: solid, color: "$bg"}
+elements:
+  - elementId: section
+    elementType: text
+    bounds: [56, 26, 600, 18]
+    content: {style: "$label", text: "05  ·  RANKING RESULTS"}
+  - elementId: title
+    elementType: text
+    bounds: [56, 60, 850, 42]
+    content: {style: "$title", text: "The baseline leads three metrics; Hybrid leads MAP@5"}
+  - elementId: results-table
+    elementType: table
+    bounds: [56, 126, 848, 235]
+    columnWidths: [0.28, 0.18, 0.18, 0.18, 0.18]
+    rowHeights: [0.2, 0.2, 0.2, 0.2, 0.2]
+    style: "$default"
+    rows:
+      - - {text: "Model"}
+        - {text: "Precision@5", align: [center, middle]}
+        - {text: "Recall@5", align: [center, middle]}
+        - {text: "NDCG@5", align: [center, middle]}
+        - {text: "MAP@5", align: [center, middle]}
+      - - {text: "Popularity", bold: true}
+        - {text: "0.2412", bold: true, color: "$accent", align: [center, middle]}
+        - {text: "0.9359", bold: true, color: "$accent", align: [center, middle]}
+        - {text: "0.7762", bold: true, color: "$accent", align: [center, middle]}
+        - {text: "0.7131", align: [center, middle]}
+      - - {text: "Item-based CF"}
+        - {text: "0.2253", align: [center, middle]}
+        - {text: "0.8870", align: [center, middle]}
+        - {text: "0.7169", align: [center, middle]}
+        - {text: "0.6561", align: [center, middle]}
+      - - {text: "Customer-feature model"}
+        - {text: "0.2245", align: [center, middle]}
+        - {text: "0.8938", align: [center, middle]}
+        - {text: "0.6456", align: [center, middle]}
+        - {text: "0.5580", align: [center, middle]}
+      - - {text: "Hybrid", bold: true}
+        - {text: "0.2331", align: [center, middle]}
+        - {text: "0.9258", align: [center, middle]}
+        - {text: "0.7727", align: [center, middle]}
+        - {text: "0.7179", bold: true, color: "$accent", align: [center, middle]}
+  - elementId: takeaway-1-rule
+    elementType: shape
+    bounds: [56, 393, 48, 3]
+    shapeName: rect
+    fill: {type: solid, color: "$accent"}
+  - elementId: takeaway-1
+    elementType: text
+    bounds: [56, 414, 390, 54]
+    content:
+      style: "$body"
+      fontSize: 16
+      text: |
+        <p><strong>Popularity is difficult to beat.</strong></p>
+        <p><span style="color:$muted">Product concentration makes the simple baseline effective.</span></p>
+  - elementId: takeaway-2-rule
+    elementType: shape
+    bounds: [510, 393, 48, 3]
+    shapeName: rect
+    fill: {type: solid, color: "$amber"}
+  - elementId: takeaway-2
+    elementType: text
+    bounds: [510, 414, 394, 54]
+    content:
+      style: "$body"
+      fontSize: 16
+      text: |
+        <p><strong>Hybrid is close on NDCG@5.</strong></p>
+        <p><span style="color:$muted">0.7727 versus 0.7762, with the highest MAP@5.</span></p>
+  - elementId: footer-rule
+    elementType: shape
+    bounds: [56, 490, 848, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: source
+    elementType: text
+    bounds: [56, 505, 770, 18]
+    content: {style: "$small", text: "Source: outputs/model_comparison.csv. May 2016 test, 3,006 customers with additions, five recommendations each."}
+  - elementId: page
+    elementType: text
+    bounds: [850, 505, 54, 18]
+    content: {style: "$small", align: [right, top], text: "6 / 10"}

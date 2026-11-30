@@ -1,0 +1,9 @@
+numpy>=1.24,<3
+pandas>=2.0,<3
+scipy>=1.10,<2
+scikit-learn>=1.3,<2
+matplotlib>=3.7,<4
+ipywidgets>=8,<10
+streamlit>=1.32,<2
+altair>=5,<7
+pytest>=8,<10

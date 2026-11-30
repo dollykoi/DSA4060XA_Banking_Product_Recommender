@@ -1,0 +1,56 @@
+pageType: content
+background: {type: solid, color: "$bg"}
+elements:
+  - elementId: section
+    elementType: text
+    bounds: [56, 26, 600, 18]
+    content: {style: "$label", text: "04  ·  EXPLORATORY ANALYSIS"}
+  - elementId: title
+    elementType: text
+    bounds: [56, 60, 850, 42]
+    content: {style: "$title", text: "Popular products dominate a sparse catalogue"}
+  - elementId: sparsity
+    elementType: text
+    bounds: [56, 135, 278, 66]
+    content: {fontFamily: Space Grotesk, fontSize: 50, bold: true, color: "$accent", wrap: false, text: "84.01%"}
+  - elementId: sparsity-label
+    elementType: text
+    bounds: [56, 205, 255, 52]
+    content: {style: "$body", fontSize: 17, color: "$muted", text: "of customer-month-product cells have no ownership"}
+  - elementId: findings-rule
+    elementType: shape
+    bounds: [56, 280, 54, 3]
+    shapeName: rect
+    fill: {type: solid, color: "$accent"}
+  - elementId: findings
+    elementType: text
+    bounds: [56, 302, 270, 118]
+    content:
+      style: "$body"
+      fontSize: 16
+      text: |
+        <p><strong>2.56</strong> products per monthly record</p>
+        <p style="margin-top:10px"><strong>16</strong> usable products after cleaning</p>
+        <p style="margin-top:10px"><strong>3,258–5,890</strong> monthly additions in the modelling sample</p>
+  - elementId: implication
+    elementType: text
+    bounds: [56, 438, 278, 34]
+    content: {style: "$body", fontSize: 15, color: "$muted", text: "A personal model must prove its value against a strong baseline."}
+  - elementId: chart
+    elementType: image
+    bounds: [354, 125, 552, 346]
+    src: media/product_concentration_dark.png
+    fit: {mode: contain}
+  - elementId: footer-rule
+    elementType: shape
+    bounds: [56, 490, 848, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: source
+    elementType: text
+    bounds: [56, 505, 770, 18]
+    content: {style: "$small", text: "Source: project EDA on 5,048,060 cleaned rows. Chart shows the eight most owned products in May 2016."}
+  - elementId: page
+    elementType: text
+    bounds: [850, 505, 54, 18]
+    content: {style: "$small", align: [right, top], text: "5 / 10"}

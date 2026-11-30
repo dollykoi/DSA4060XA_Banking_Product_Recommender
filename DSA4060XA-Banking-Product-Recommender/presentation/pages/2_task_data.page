@@ -1,0 +1,104 @@
+pageType: content
+background: {type: solid, color: "$bg"}
+elements:
+  - elementId: section
+    elementType: text
+    bounds: [56, 26, 600, 18]
+    content: {style: "$label", text: "01  ·  TASK AND DATA"}
+  - elementId: title
+    elementType: text
+    bounds: [56, 60, 840, 42]
+    content: {style: "$title", text: "Predict product additions, not ratings"}
+  - elementId: previous-label
+    elementType: text
+    bounds: [60, 137, 190, 22]
+    content: {style: "$label", color: "$muted", text: "MONTH t−1"}
+  - elementId: previous
+    elementType: text
+    bounds: [60, 169, 205, 78]
+    content:
+      style: "$body"
+      fontSize: 19
+      text: |
+        <p><strong>Customer record</strong></p>
+        <p><span style="color:$muted">Attributes + products already owned</span></p>
+  - elementId: arrow
+    elementType: line
+    bounds: [278, 189, 82, 10]
+    viewBox: [82, 10]
+    points: "0,5 82,5"
+    curve: sharp
+    arrow: [null, stealth]
+    border: {style: solid, width: 2, color: "$accent"}
+  - elementId: target-label
+    elementType: text
+    bounds: [382, 137, 190, 22]
+    content: {style: "$label", text: "MONTH t"}
+  - elementId: target
+    elementType: text
+    bounds: [382, 169, 226, 78]
+    content:
+      style: "$body"
+      fontSize: 19
+      text: |
+        <p><strong>New ownership</strong></p>
+        <p><span style="color:$muted">Present now, absent last month</span></p>
+  - elementId: output-rule
+    elementType: shape
+    bounds: [60, 287, 54, 3]
+    shapeName: rect
+    fill: {type: solid, color: "$accent"}
+  - elementId: output
+    elementType: text
+    bounds: [60, 310, 540, 104]
+    content:
+      style: "$body"
+      fontSize: 18
+      text: |
+        <p><strong>Output: five eligible products</strong></p>
+        <p style="margin-top:8px">Scores are sorted in descending order. Owned items are masked before the list is produced.</p>
+        <p style="margin-top:8px"><span style="color:$muted">A new customer receives the popularity fallback.</span></p>
+  - elementId: divider
+    elementType: shape
+    bounds: [646, 132, 1, 298]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: raw-number
+    elementType: text
+    bounds: [690, 132, 218, 48]
+    content: {fontFamily: Space Grotesk, fontSize: 36, bold: true, color: "$accent", text: "13.65M"}
+  - elementId: raw-label
+    elementType: text
+    bounds: [690, 183, 218, 36]
+    content: {style: "$body", fontSize: 15, color: "$muted", text: "raw monthly rows with 48 columns"}
+  - elementId: clean-number
+    elementType: text
+    bounds: [690, 245, 218, 48]
+    content: {fontFamily: Space Grotesk, fontSize: 36, bold: true, color: "$text", text: "5.05M"}
+  - elementId: clean-label
+    elementType: text
+    bounds: [690, 296, 218, 36]
+    content: {style: "$body", fontSize: 15, color: "$muted", text: "cleaned rows from 297,190 customers"}
+  - elementId: product-number
+    elementType: text
+    bounds: [690, 358, 218, 48]
+    content: {fontFamily: Space Grotesk, fontSize: 36, bold: true, color: "$text", text: "16"}
+  - elementId: product-label
+    elementType: text
+    bounds: [690, 409, 218, 24]
+    content: {style: "$body", fontSize: 15, color: "$muted", text: "usable banking products"}
+  - elementId: footer-rule
+    elementType: shape
+    bounds: [56, 490, 848, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: source
+    elementType: text
+    bounds: [56, 505, 770, 18]
+    content:
+      style: "$small"
+      text: 'Source: <a href="https://www.kaggle.com/competitions/santander-product-recommendation/data">Kaggle, Santander Product Recommendation</a>; project cleaning output.'
+  - elementId: page
+    elementType: text
+    bounds: [850, 505, 54, 18]
+    content: {style: "$small", align: [right, top], text: "2 / 10"}

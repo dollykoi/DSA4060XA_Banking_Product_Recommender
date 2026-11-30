@@ -1,0 +1,112 @@
+pageType: content
+background: {type: solid, color: "$bg"}
+elements:
+  - elementId: section
+    elementType: text
+    bounds: [56, 26, 650, 18]
+    content: {style: "$label", text: "08  ·  LIMITS AND RESPONSIBLE USE"}
+  - elementId: title
+    elementType: text
+    bounds: [56, 60, 850, 42]
+    content: {style: "$title", text: "A high score is not financial advice"}
+  - elementId: limits-label
+    elementType: text
+    bounds: [60, 128, 330, 22]
+    content: {style: "$label", color: "$muted", text: "WHAT THE EVIDENCE COVERS"}
+  - elementId: date
+    elementType: text
+    bounds: [60, 169, 180, 52]
+    content: {fontFamily: Space Grotesk, fontSize: 40, bold: true, color: "$text", text: "2016"}
+  - elementId: date-label
+    elementType: text
+    bounds: [60, 222, 320, 40]
+    content: {style: "$body", fontSize: 15, color: "$muted", text: "The records end in May. Current behaviour may differ."}
+  - elementId: catalogue
+    elementType: text
+    bounds: [60, 282, 180, 52]
+    content: {fontFamily: Space Grotesk, fontSize: 40, bold: true, color: "$text", text: "16"}
+  - elementId: catalogue-label
+    elementType: text
+    bounds: [60, 335, 320, 40]
+    content: {style: "$body", fontSize: 15, color: "$muted", text: "usable products from one bank after filtering"}
+  - elementId: sample
+    elementType: text
+    bounds: [60, 395, 180, 52]
+    content: {fontFamily: Space Grotesk, fontSize: 40, bold: true, color: "$text", text: "50k"}
+  - elementId: sample-label
+    elementType: text
+    bounds: [60, 448, 320, 24]
+    content: {style: "$body", fontSize: 15, color: "$muted", text: "customers in the modelling sample"}
+  - elementId: divider
+    elementType: shape
+    bounds: [425, 128, 1, 338]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: checks-label
+    elementType: text
+    bounds: [470, 128, 430, 22]
+    content: {style: "$label", text: "BEFORE ANY REAL USE"}
+  - elementId: check-1
+    elementType: text
+    bounds: [470, 169, 430, 54]
+    content:
+      style: "$body"
+      fontSize: 16
+      text: |
+        <p><strong>Consent and privacy</strong></p>
+        <p><span style="color:$muted">Limit attribute use and protect pseudonymised records.</span></p>
+  - elementId: check-rule-1
+    elementType: shape
+    bounds: [470, 235, 430, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: check-2
+    elementType: text
+    bounds: [470, 251, 430, 54]
+    content:
+      style: "$body"
+      fontSize: 16
+      text: |
+        <p><strong>Eligibility and suitability</strong></p>
+        <p><span style="color:$muted">Apply product rules outside the ranking model.</span></p>
+  - elementId: check-rule-2
+    elementType: shape
+    bounds: [470, 317, 430, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: check-3
+    elementType: text
+    bounds: [470, 333, 430, 54]
+    content:
+      style: "$body"
+      fontSize: 16
+      text: |
+        <p><strong>Fairness and monitoring</strong></p>
+        <p><span style="color:$muted">Test outcomes across customer groups over time.</span></p>
+  - elementId: check-rule-3
+    elementType: shape
+    bounds: [470, 399, 430, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: check-4
+    elementType: text
+    bounds: [470, 415, 430, 54]
+    content:
+      style: "$body"
+      fontSize: 16
+      text: |
+        <p><strong>Review and challenge</strong></p>
+        <p><span style="color:$muted">Let customers question or reject an offer.</span></p>
+  - elementId: footer-rule
+    elementType: shape
+    bounds: [56, 490, 848, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: source
+    elementType: text
+    bounds: [56, 505, 770, 18]
+    content: {style: "$small", text: "Scores describe historical associations. They do not establish affordability, eligibility, satisfaction, or need."}
+  - elementId: page
+    elementType: text
+    bounds: [850, 505, 54, 18]
+    content: {style: "$small", align: [right, top], text: "9 / 10"}

@@ -1,0 +1,100 @@
+pageType: cover
+background: {type: solid, color: "$bg"}
+elements:
+  - elementId: side-panel
+    elementType: shape
+    bounds: [676, 0, 284, 540]
+    shapeName: rect
+    fill: {type: solid, color: "$surface"}
+  - elementId: accent-line
+    elementType: shape
+    bounds: [56, 48, 58, 4]
+    shapeName: rect
+    fill: {type: solid, color: "$accent"}
+  - elementId: course
+    elementType: text
+    bounds: [56, 70, 540, 20]
+    content: {style: "$label", text: "DSA4060XA  ·  PROJECT 39"}
+  - elementId: title
+    elementType: text
+    bounds: [56, 132, 570, 132]
+    content:
+      fontFamily: Space Grotesk
+      fontSize: 51
+      bold: true
+      color: "$text"
+      lineHeight: 1.04
+      text: |
+        Banking Product
+        Recommender
+  - elementId: subtitle
+    elementType: text
+    bounds: [56, 294, 530, 62]
+    content:
+      style: "$body"
+      fontSize: 20
+      color: "$muted"
+      lineHeight: 1.35
+      text: Five next-month suggestions from real customer histories, product associations, and customer features.
+  - elementId: meta
+    elementType: text
+    bounds: [56, 414, 555, 46]
+    content:
+      style: "$body"
+      fontSize: 14
+      lineHeight: 1.4
+      text: |
+        <p>Popularity  ·  Item-based CF  ·  Customer features  ·  Hybrid</p>
+        <p><span style="color:$muted">Temporal validation and an interactive prototype</span></p>
+  - elementId: number-label
+    elementType: text
+    bounds: [724, 80, 190, 20]
+    content: {style: "$label", align: [center, top], text: "RANKED PRODUCTS"}
+  - elementId: number
+    elementType: text
+    bounds: [714, 105, 210, 126]
+    content:
+      fontFamily: Space Grotesk
+      fontSize: 112
+      bold: true
+      color: "$accent"
+      align: [center, middle]
+      wrap: false
+      text: "05"
+  - elementId: rank-rule-1
+    elementType: shape
+    bounds: [730, 275, 178, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: rank-rule-2
+    elementType: shape
+    bounds: [730, 311, 138, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: rank-rule-3
+    elementType: shape
+    bounds: [730, 347, 158, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: rank-rule-4
+    elementType: shape
+    bounds: [730, 383, 118, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: rank-rule-5
+    elementType: shape
+    bounds: [730, 419, 148, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$accent"}
+  - elementId: side-note
+    elementType: text
+    bounds: [724, 452, 190, 38]
+    content: {style: "$small", fontSize: 12, align: [center, top], text: "Owned products are removed before ranking."}
+  - elementId: footer
+    elementType: text
+    bounds: [56, 500, 580, 18]
+    content: {style: "$small", text: "Santander Product Recommendation  ·  January 2015 to May 2016"}
+  - elementId: page
+    elementType: text
+    bounds: [866, 500, 40, 18]
+    content: {style: "$small", align: [right, top], text: "1 / 10"}

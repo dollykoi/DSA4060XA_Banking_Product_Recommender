@@ -1,0 +1,113 @@
+pageType: final
+background: {type: solid, color: "$bg"}
+elements:
+  - elementId: side-panel
+    elementType: shape
+    bounds: [640, 0, 320, 540]
+    shapeName: rect
+    fill: {type: solid, color: "$surface"}
+  - elementId: section
+    elementType: text
+    bounds: [56, 28, 520, 18]
+    content: {style: "$label", text: "09  ·  CONCLUSION"}
+  - elementId: title
+    elementType: text
+    bounds: [56, 74, 530, 118]
+    content:
+      fontFamily: Space Grotesk
+      fontSize: 39
+      bold: true
+      color: "$text"
+      lineHeight: 1.12
+      text: "Keep Hybrid for balance. Keep Popularity as the benchmark."
+  - elementId: title-rule
+    elementType: shape
+    bounds: [56, 220, 60, 4]
+    shapeName: rect
+    fill: {type: solid, color: "$accent"}
+  - elementId: finding-1
+    elementType: text
+    bounds: [56, 251, 520, 54]
+    content:
+      style: "$body"
+      fontSize: 17
+      text: |
+        <p><strong>Real data, reproducible preparation</strong></p>
+        <p><span style="color:$muted">Chunked cleaning, temporal splits, and saved outputs.</span></p>
+  - elementId: finding-2
+    elementType: text
+    bounds: [56, 326, 520, 54]
+    content:
+      style: "$body"
+      fontSize: 17
+      text: |
+        <p><strong>Different models win different measures</strong></p>
+        <p><span style="color:$muted">Hybrid leads MAP@5. Popularity leads the other three.</span></p>
+  - elementId: finding-3
+    elementType: text
+    bounds: [56, 401, 520, 54]
+    content:
+      style: "$body"
+      fontSize: 17
+      text: |
+        <p><strong>A prototype that supports the discussion</strong></p>
+        <p><span style="color:$muted">Compare, explain, use fallback, and export CSV.</span></p>
+  - elementId: repo-label
+    elementType: text
+    bounds: [688, 76, 220, 20]
+    content: {style: "$label", text: "REPRODUCE THE PROJECT"}
+  - elementId: step-1
+    elementType: text
+    bounds: [688, 126, 220, 58]
+    content:
+      style: "$body"
+      fontSize: 15
+      text: |
+        <p><strong>1  ·  Notebook</strong></p>
+        <p><span style="color:$muted">Open in Colab, upload the Kaggle ZIP, then Run all.</span></p>
+  - elementId: step-rule-1
+    elementType: shape
+    bounds: [688, 202, 220, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: step-2
+    elementType: text
+    bounds: [688, 226, 220, 54]
+    content:
+      style: "$body"
+      fontSize: 15
+      text: |
+        <p><strong>2  ·  Dashboard</strong></p>
+        <p><span style="color:$muted">No raw data needed for the saved demonstration.</span></p>
+  - elementId: command-1
+    elementType: text
+    bounds: [688, 292, 230, 40]
+    content: {fontFamily: monospace, fontSize: 12, color: "$accent", text: "streamlit run app/app.py"}
+  - elementId: step-rule-2
+    elementType: shape
+    bounds: [688, 347, 220, 1]
+    shapeName: rect
+    fill: {type: solid, color: "$line"}
+  - elementId: step-3
+    elementType: text
+    bounds: [688, 371, 220, 42]
+    content:
+      style: "$body"
+      fontSize: 15
+      text: |
+        <p><strong>3  ·  Tests</strong></p>
+        <p><span style="color:$muted">Run the unit checks.</span></p>
+  - elementId: command-2
+    elementType: text
+    bounds: [688, 428, 220, 24]
+    content: {fontFamily: monospace, fontSize: 12, color: "$accent", wrap: false, text: "python -m pytest -q"}
+  - elementId: footer
+    elementType: text
+    bounds: [56, 500, 540, 18]
+    content:
+      style: "$small"
+      text: 'Data: <a href="https://www.kaggle.com/competitions/santander-product-recommendation">Santander Product Recommendation</a>. Full references in README.'
+  - elementId: page
+    elementType: text
+    bounds: [854, 500, 54, 18]
+    content: {style: "$small", align: [right, top], text: "10 / 10"}
